@@ -1,0 +1,223 @@
+@use "sass:math";
+@use "_colors.scss" as *;
+@use "_mixins.scss" as *;
+
+
+// ============================================================================================
+.button {
+   position: relative;
+   color: $white;
+   font-size: toRem(12);
+   font-weight: 700;
+   line-height: 1.7;
+   background-color: $orange;
+   padding-block: toRem(20);
+   padding-inline: toRem(30);
+   border-radius: toRem(2);
+   text-transform: uppercase;
+   transition: all 0.3s ease;
+   overflow: hidden;
+
+   &::before {
+      content: "";
+      position: absolute;
+      top: -30%;
+      left: 0;
+      background-color: $orange;
+      filter: brightness(70%);
+      opacity: 0.3;
+      width: 110%;
+      height: 150%;
+      translate: -110% 0;
+      transition: all 0.3s;
+      pointer-events: none;
+   }
+
+   &--white {
+      background-color: $white;
+      color: $colorText;
+   }
+
+   @media (any-hover: hover) and (any-pointer: fine) {
+    &:hover {
+      // background-color: $white;
+      // color: $white;
+      &::before {
+         translate: 0 0;
+      }
+    }
+   }
+}
+
+// ============================================================================================
+.icon-menu {
+   width: toRem(30);
+   height: toRem(20);
+   position: relative;
+   z-index: 5;
+   flex-shrink: 0;
+
+   &::before,
+   &::after {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: toRem(2);
+      background-color: $dark;
+      right: 0;
+      transition: all 0.3s;
+   }
+   &::before {
+      top: 0;
+   }
+   &::after {
+      bottom: 0;
+   }
+
+   span {
+      @include absoluteCenter;
+      width: 100%;
+      height: toRem(2);
+      background-color: $dark;
+      transition: all 0.3s;
+   }
+
+   @media (min-width: toEm(520)) {
+      display: none;
+   }
+}
+
+.menu-open {
+   .icon-menu {
+      &::before {
+         @include buttonBurgerBefore;
+      }
+      &::after {
+         @include buttonBurgerAfter;
+      }
+      span {
+         width: 0;
+      }
+   }
+}
+
+// ============================================================================================
+.cart {
+   background-color: $cart;
+   font-size: toRem(13);
+   font-weight: 700;
+   color: $white;
+   width: toRem(35);
+   aspect-ratio: 1;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   border-radius: 50%;
+}
+
+.cart-item {
+   flex-shrink: 0;
+
+   // .cart-item__body
+   &__body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+   }
+
+   // .cart-item__image
+   // &__image {
+
+   //    aspect-ratio: 253 / 285;
+   //    img {
+   //       position: relative;
+   //       width: 100%;
+   //       height: 100%;
+   //       object-fit: contain;
+
+   //       &::before {
+   //          content: "";
+   //          position: absolute;
+   //          left: 0;
+   //          bottom: 0;
+   //          background-color: red;
+   //          z-index: 5;
+   //          width: 100%;
+   //          height: 100%;
+   //       }
+   //    }
+   // }
+
+   &__image {
+      aspect-ratio: 286 / 229;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: $bgL-03;
+      border-radius: 50%;
+
+         img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+         }
+
+   }
+
+   // .cart-item__content
+   &__content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      // min-height: 100%;
+      flex-grow: 1;
+      margin-bottom: toRem(40);
+
+      > * {
+         margin-bottom: toRem(15);
+         &:last-child {
+            margin-bottom: toRem(0);
+         }
+      }
+   }
+
+   // .cart-item__title
+   &__title {
+      font-size: toRem(14);
+      color: $dark;
+      text-transform: uppercase;
+      margin-bottom: toRem(4);
+   }
+
+   // .cart-item__price
+   &__price {
+      font-size: toRem(14);
+      color: #6E635A;
+      flex-grow: 1;
+      margin-bottom: toRem(6);
+   }
+
+   // .cart-item__text
+   &__text {
+      font-size: toRem(14);
+      color: #6E635A;
+      text-align: center;
+      flex-grow: 1;
+   }
+
+   &__pallets {
+
+      .pallets__item {
+         &:nth-child(1) {
+            background-color: $colorPalette-01;
+         }
+         &:nth-child(2) {
+            background-color: $colorPalette-02;
+         }
+         &:nth-child(3) {
+            background-color: $colorPalette-03;
+         }
+      }
+   }
+}
